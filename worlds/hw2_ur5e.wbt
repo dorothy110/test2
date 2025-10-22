@@ -1,0 +1,135 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BakelitePlastic.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Plaster.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Table.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BrushedAluminium.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+
+WorldInfo {
+  info [
+    "This example showcases Franka Emika's Panda robot in a factory setting."
+  ]
+  title "Panda demo"
+  basicTimeStep 16
+}
+DEF VIEWPOINT Viewpoint {
+  orientation -0.07408715232250597 -0.10433612863754581 0.9917787384904312 4.752734302746084
+  position 0.07647030720911166 4.15487878535837 1.31478057659353
+  ambientOcclusionRadius 1
+}
+UR5e {
+  hidden position_0_0 -0.5425930953611413
+  hidden rotation_1 0 0 -1 0.5425930953611415
+  hidden position_1_0 -0.9342659202581604
+  hidden linearVelocity_1 0.0005706684201353324 0.0009457999124985152 1.2991539923973511e-08
+  hidden angularVelocity_1 -1.6293145868308313e-06 9.980451708589068e-07 0.043130817015723126
+  hidden rotation_2 0 1 0 0.6365300797418385
+  hidden position_2_0 1.7527183061992715
+  hidden linearVelocity_2 0.005205901983856778 0.01915661222038243 -0.01846515538764363
+  hidden angularVelocity_2 -0.12536888192988083 0.07564440946097559 0.04313015895319169
+  hidden rotation_3 0 0.9999999999999999 0 1.7527183061992717
+  hidden position_3_0 -2.3891976112565265
+  hidden linearVelocity_3 0.0006611657292766549 0.03072583788058131 -0.05865654483826609
+  hidden angularVelocity_3 -0.1811594479674232 0.10930457621354069 0.043129670510159
+  hidden rotation_4 0 -1 0 0.8184016112565246
+  hidden position_4_0 -1.570795016577992
+  hidden linearVelocity_4 -0.027569670619295765 -0.0022319849496887745 -0.09370815899516573
+  hidden angularVelocity_4 -1.594430678395366e-06 9.764795011847372e-07 0.04313080245703021
+  hidden rotation_5 0 0 -1 1.5707950165779918
+  hidden position_5_0 1.0282032324145662
+  hidden linearVelocity_5 -0.031262615364958425 -3.788920868698631e-06 -0.09370834595014457
+  hidden angularVelocity_5 5.185714458633826e-06 1.2204016844709638e-05 0.043130801364432945
+  hidden rotation_6 0 0.9999999999999999 0 1.0282032324145665
+  hidden linearVelocity_6 -0.03126324577592994 -3.5118309711475783e-06 -0.09370834595060218
+  hidden angularVelocity_6 3.906090910035367e-06 8.88470317274986e-06 -2.3156062297880496e-08
+  translation 0 2.2 0.7
+  rotation 0 0 1 1.570846325
+  controller "ur5e_controller"
+  supervisor TRUE
+}
+DEF ROBOTCOMMAND Pose {
+  translation 0.20350000000000001 2.8000000000000003 0.8105
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          emissiveColor 0.6 0 0
+          specularColor 0.6 0 0
+        }
+      }
+      geometry Sphere {
+        radius 0.02
+      }
+      isPickable FALSE
+    }
+  ]
+}
+TexturedBackground {
+  texture "factory"
+  skybox FALSE
+}
+Floor {
+  translation 0 2.4 0
+  size 6.95 5
+  tileSize 2 2
+  appearance BakelitePlastic {
+    color "braun"
+  }
+}
+DEF ROOF Pose {
+  translation 0.06 5.545 3.65
+  rotation 0 1 0 3.141592644
+  children [
+    Shape {
+      appearance Plaster {
+        textureTransform TextureTransform {
+          scale 5.7 5.05
+        }
+      }
+      geometry Plane {
+        size 7.2 11.36
+      }
+    }
+  ]
+}
+Table {
+  translation 0 2.64217 -2.62797e-05
+  rotation 0 0 1 1.5708
+  name "table(4)"
+  size 1.2 2.2 0.7
+  feetSize 0.05 0.05
+  trayAppearance Parquetry {
+    type "light strip"
+    colorOverride 0.933333 0.8 0.8
+  }
+  legAppearance BrushedAluminium {
+    colorOverride 0.333 0.341 0.325
+  }
+}
+Pose {
+  translation 0.1 2.75 -0.27
+  children [
+    Pose {
+      translation 0.1 -0.1 0
+    }
+  ]
+}
+Wall {
+  translation 0.035 -0.025 0
+  rotation 0 0 1 4.712388966
+  name "wall(21)"
+  size 0.2 7.2 3.65
+  appearance Plaster {
+    colorOverride 1 0.7 0.7
+    textureTransform TextureTransform {
+      scale 3.7 2.4
+    }
+  }
+}
+Group {
+}
